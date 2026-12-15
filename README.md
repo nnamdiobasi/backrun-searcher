@@ -4,7 +4,7 @@ This page supports our application to the Harmonic Searcher Network. It describe
 on Harmonic's public bundle endpoint, and the rules we hold ourselves to. Identity and contact details go through the
 application and the KYC process, not this page. The trading code is private.
 
-Figures are as of 15 December 2026, 07:09 UTC. Results are net of all fees.
+Figures are as of 15 December 2026, 07:54 UTC. Results are net of all fees.
 
 ## What we do
 
@@ -16,7 +16,7 @@ separate transaction shortly after. This application covers four bots:
 | Floor bot | A coin's creator sells on its bonding curve | One buy behind the creator's sell |
 | Launch sniper | A new coin is created | One buy behind the creation |
 | Dump bot | A large sell in a newly migrated PumpSwap pool | One buy behind the sell |
-| Harmonic pilot (since 12 Dec) | A new coin's launch (486 of its 510 buys) or a buy by a followed wallet (24) | One bundle to Harmonic behind it |
+| Harmonic pilot (since 12 Dec) | A new coin's launch (491 of its 515 buys) or a buy by a followed wallet (24) | One bundle to Harmonic behind it |
 
 These bots run no arbitrage and provide no liquidity. Our application lists the wallets of all four.
 
@@ -57,14 +57,14 @@ trigger, as the pilot does, and that spend would become bids.
 
 ## Pilot on Harmonic's public bundle endpoint
 
-Since 12 December 2026 a dedicated wallet has sent every buy and all but 4 of its 513 sales only to Harmonic's public
+Since 12 December 2026 a dedicated wallet has sent every buy and all but 4 of its 518 sales only to Harmonic's public
 endpoint in Frankfurt, as single-transaction bundles.
 
 - Wallet: `D2TgvVQxN4K8PGkYEpgyhp99Bn397B6Paw5r11jH3xpH`
-- 1,330 bundles sent, 1,155 accepted, 1,022 landed (88% of accepted), 0 reverted on chain
+- 1,346 bundles sent, 1,169 accepted, 1,032 landed (88% of accepted), 0 reverted on chain
 - About 230 round trips a day, 0.05 SOL a buy, tip paid as priority fee (about 0.0009 SOL a transaction)
 - Orders are sent only while a Harmonic validator leads
-- A sale goes out by ordinary RPC only if Harmonic has not landed it within 150 seconds or 5 tries: 4 of 513 sales so far
+- A sale goes out by ordinary RPC only if Harmonic has not landed it within 150 seconds or 5 tries: 4 of 518 sales so far
 - Daily loss stop of 1 SOL, at most three positions open
 
 On the public endpoint our buy lands 2 or more slots after its trigger, usually 14 or more (about 3 seconds). The sale
