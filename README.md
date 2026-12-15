@@ -18,7 +18,8 @@ separate transaction shortly after. This application covers four bots:
 | Dump bot | A large sell in a newly migrated PumpSwap pool | One buy behind the sell |
 | Harmonic pilot (since 12 Dec) | A new coin's launch (491 of its 515 buys) or a buy by a followed wallet (24) | One bundle to Harmonic behind it |
 
-These bots run no arbitrage and provide no liquidity. Our application lists the wallets of all four.
+These bots run no arbitrage and provide no liquidity. Our application lists the wallets of the pilot, the sniper and the
+dump bot; the floor bot's hourly wallets are on request.
 
 ## Results and fees, 8-14 December 2026
 
