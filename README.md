@@ -31,8 +31,9 @@ These bots run no arbitrage and provide no liquidity. Our application lists the 
 | **All four** | **+92.0 SOL** | **40.6 SOL** | **+51.4 SOL** |
 
 Fees to land trades are the network fees, priority fees and tips on every transaction a bot sent, failed copies
-included. They took 44% of what the trades made. pump.fun's and PumpSwap's own trading fees are not in that column;
-they are already taken out of every figure.
+included. They took 44% of what the trades made. The four bots traded about 4,900 SOL in the week. pump.fun's and
+PumpSwap's own trading fees on that volume (an estimated 57 to 67 SOL) are not in the fees column; they are already
+taken out of every figure.
 
 ## How we send today
 
