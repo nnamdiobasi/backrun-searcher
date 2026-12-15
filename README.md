@@ -11,23 +11,36 @@ Figures are as of 15 December 2026, 07:09 UTC. Results are net of all fees.
 We make directional buys on pump.fun, each one directly behind the transaction that triggers it, and sell in a
 separate transaction shortly after. This application covers four bots:
 
-| Bot | Trigger | Our trade | Net result, 8-14 Dec 2026 |
-|---|---|---|---|
-| Floor bot | A coin's creator sells on its bonding curve | One buy behind the creator's sell | +41.1 SOL |
-| Launch sniper | A new coin is created | One buy behind the creation | +10.7 SOL |
-| Dump bot | A large sell in a newly migrated PumpSwap pool | One buy behind the sell | +0.9 SOL |
-| Harmonic pilot (since 12 Dec) | A new coin's launch (486 of its 510 buys) or a buy by a followed wallet (24) | One bundle to Harmonic behind it | -1.4 SOL |
-| **All four** | | | **+51.4 SOL** |
+| Bot | Trigger | Our trade |
+|---|---|---|
+| Floor bot | A coin's creator sells on its bonding curve | One buy behind the creator's sell |
+| Launch sniper | A new coin is created | One buy behind the creation |
+| Dump bot | A large sell in a newly migrated PumpSwap pool | One buy behind the sell |
+| Harmonic pilot (since 12 Dec) | A new coin's launch (486 of its 510 buys) or a buy by a followed wallet (24) | One bundle to Harmonic behind it |
 
 These bots run no arbitrage and provide no liquidity. Our application lists the wallets of all four.
+
+## Results and fees, 8-14 December 2026
+
+| Bot | Result before landing fees | Fees paid to land trades | Net result |
+|---|---|---|---|
+| Floor bot | +57.1 SOL | 15.9 SOL | +41.1 SOL |
+| Launch sniper | +14.2 SOL | 3.4 SOL | +10.7 SOL |
+| Dump bot | +21.4 SOL | 20.5 SOL | +0.9 SOL |
+| Harmonic pilot (from 12 Dec) | -0.6 SOL | 0.8 SOL | -1.4 SOL |
+| **All four** | **+92.0 SOL** | **40.6 SOL** | **+51.4 SOL** |
+
+Fees to land trades are the network fees, priority fees and tips on every transaction a bot sent, failed copies
+included. They took 44% of what the trades made. pump.fun's and PumpSwap's own trading fees are not in that column;
+they are already taken out of every figure.
 
 ## How we send today
 
 The pilot sends one simulated bundle per trigger to Harmonic. The other three bots send through ordinary RPC and
 landing services. On those routes we are not fast enough to take the place behind the sell with a single transaction,
-so the floor and dump bots still have to compete for it with repeated copies of each buy. That cost them about 5 SOL a
-day in fees in 8-14 December, and it is inside the results above. With an auction seat they would send one bundle
-per trigger, as the pilot does, and that spend would become bids.
+so the floor and dump bots still have to compete for it with repeated copies of each buy. That is most of the
+40.6 SOL above: more than 5 SOL a day for those two bots. With an auction seat they would send one bundle per
+trigger, as the pilot does, and that spend would become bids.
 
 ## Rules we keep
 
@@ -60,7 +73,8 @@ about its fees, which is what we expected. It exists to show how we send, not to
 ## Why we are applying
 
 Our trades pay only directly behind the trigger. The floor bot made +41.1 SOL after all fees in 8-14 December by
-winning that place on public routes, where it still has to compete for it. In a replay of six days of pump.fun trading, the place directly behind a followed
+winning that place on public routes, where it still has to compete for it, and our bots paid 40.6 SOL in fees to
+land their trades that week. In a replay of six days of pump.fun trading, the place directly behind a followed
 wallet's buy made +4.9% a lot, and one slot later lost 2% a lot, in every cut of the data. The fair way to get that
 place is to bid for it in an open auction. That is what the Searcher Network offers, and it matches how we already
 trade.
